@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <title>Karaoke Night</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>🎤 Karaoke Night</h1>
+
+    <!-- ADMIN LOGIN -->
+    <div id="adminLogin">
+        <h2>Admin login</h2>
+        <input type="password" id="adminPass" placeholder="Unesi lozinku">
+        <button onclick="adminLogin()">Prijavi se kao admin</button>
+        <p id="adminMsg"></p>
+    </div>
+
+    <!-- GOST FORM -->
+    <div id="guestSection">
+        <h2>Prijava pjesme</h2>
+        <form id="karaokeForm">
+            <label>Broj stola</label>
+            <input type="number" id="tableNumber" required>
+
+            <label>Pjesma</label>
+            <input type="text" id="songName" required>
+
+            <button type="submit">Prijavi pjesmu</button>
+        </form>
+        <p id="guestMsg"></p>
+    </div>
+
+    <!-- ADMIN SECTION -->
+    <div id="adminSection" style="display:none;">
+        <h2>Admin kontrola</h2>
+        <button id="toggleStatusBtn" onclick="toggleStatus()">Zatvori prijave</button>
+        <button onclick="logout()">Logout</button>
+
+        <h2>Redoslijed</h2>
+        <ul id="playlist"></ul>
+
+        <button class="play-btn" onclick="pustiSljedece()">▶ Pusti sljedeću</button>
+
+        <div class="status">
+            <h2 id="now">🎤 Sada pjeva: —</h2>
+            <h3 id="next">➡️ Sljedeći: —</h3>
+        </div>
+
+        <div id="player"></div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
+
+
+
